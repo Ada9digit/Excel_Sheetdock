@@ -5,8 +5,8 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build.js",
-    "rebuild": "node scripts/build.js --clean --kill-excel",
-    "rebuild:install": "node scripts/build.js --clean --kill-excel --install",
+    "rebuild": "node scripts/build.js --clean",
+    "rebuild:install": "node scripts/build.js --clean --install",
     "clean": "node scripts/build.js --clean-only"
   },
   "engines": {
