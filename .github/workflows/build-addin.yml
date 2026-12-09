@@ -40,7 +40,7 @@ jobs:
           if (Select-String -Path "Installer.bat" -Pattern "taskkill /F|RunAs") {
             throw "Installer.bat must not force-close Excel or request elevation."
           }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: SheetDock-Excel-AddIn
           path: bin/Release/net48/**/*-packed.xll
