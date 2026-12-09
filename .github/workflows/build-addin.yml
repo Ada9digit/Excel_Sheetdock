@@ -1,0 +1,38 @@
+name: Build Excel add-in
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Restore
+        run: dotnet restore SheetDock.csproj
+      - name: Build
+        run: dotnet build SheetDock.csproj --configuration Release --no-restore --nologo
+      - name: Verify packaged XLL
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Path "bin/Release/net48" -Filter "*-packed.xll" -Recurse -File
+          if (-not $files) {
+            throw "Build completed but no packaged *-packed.xll file was found under bin/Release/net48."
+          }
+          $files | ForEach-Object { Write-Host "$($_.FullName) ($($_.Length) bytes)" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SheetDock-Excel-AddIn
+          path: bin/Release/net48/**/*-packed.xll
+          if-no-files-found: error
+          retention-days: 14
