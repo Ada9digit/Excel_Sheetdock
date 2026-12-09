@@ -15,6 +15,13 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check build script and package metadata
+        run: |
+          node --check scripts/build.js
+          node -e "JSON.parse(require('fs').readFileSync('package.json', 'utf8'))"
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
@@ -30,6 +37,9 @@ jobs:
             throw "Build completed but no packaged *-packed.xll file was found under bin/Release/net48."
           }
           $files | ForEach-Object { Write-Host "$($_.FullName) ($($_.Length) bytes)" }
+          if (Select-String -Path "Installer.bat" -Pattern "taskkill /F|RunAs") {
+            throw "Installer.bat must not force-close Excel or request elevation."
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: SheetDock-Excel-AddIn
