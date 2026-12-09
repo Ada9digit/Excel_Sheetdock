@@ -22,7 +22,7 @@ jobs:
         run: |
           node --check scripts/build.js
           node -e "JSON.parse(require('fs').readFileSync('package.json', 'utf8'))"
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 8.0.x
       - name: Restore
