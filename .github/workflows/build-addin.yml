@@ -2,6 +2,9 @@ name: Build Excel add-in
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - chore/ignore-build-artifacts
 
 permissions:
   contents: read
