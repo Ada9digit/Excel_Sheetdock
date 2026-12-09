@@ -1,0 +1,14 @@
+# .NET / MSBuild output
+bin/
+obj/
+.vs/
+
+# Portable SDK downloaded by scripts/build.js
+.dotnet/
+
+# Excel-DNA packaged add-ins
+*-packed.xll
+
+# Local IDE state
+*.user
+*.suo
