@@ -63,7 +63,7 @@ npm run rebuild:install  # rebuild, then run Installer.bat
 npm run clean            # remove generated build output
 ```
 
-**Important:** `npm run rebuild` and `npm run rebuild:install` terminate Excel processes. Save open workbooks before running either command. The `Installer.bat` script also stops Excel and requests administrator privileges.
+**Important:** `npm run rebuild` and `npm run rebuild:install` terminate Excel processes when their explicit `--kill-excel` option is used. Save open workbooks before running either command. `Installer.bat` is a per-user installer: it checks that Excel is closed, does not terminate Excel, and does not request administrator privileges.
 
 ## How StatDock refreshes
 
