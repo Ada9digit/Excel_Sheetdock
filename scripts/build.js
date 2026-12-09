@@ -9,7 +9,7 @@
  *
  * Catatan: C# tetap dikompilasi oleh .NET SDK (dotnet). Jika dotnet belum
  * terpasang, script mengunduh SDK portable ke ./.dotnet (tanpa install).
- * Node mengorkestrasi: siapkan SDK, build, salin hasil ke folder project.
+ * Gunakan --kill-excel secara eksplisit hanya setelah menyimpan semua workbook.
  */
 'use strict';
 
