@@ -58,12 +58,12 @@ The build script uses the .NET SDK to compile the .NET Framework 4.8 project. If
 Other scripts:
 
 ```powershell
-npm run rebuild          # clean and build; forcibly stops Excel first
+npm run rebuild          # clean and build; stops safely if Excel is still open
 npm run rebuild:install  # rebuild, then run Installer.bat
 npm run clean            # remove generated build output
 ```
 
-**Important:** `npm run rebuild` and `npm run rebuild:install` terminate Excel processes when their explicit `--kill-excel` option is used. Save open workbooks before running either command. `Installer.bat` is a per-user installer: it checks that Excel is closed, does not terminate Excel, and does not request administrator privileges.
+**Important:** `npm run rebuild` and `npm run rebuild:install` do not terminate Excel. They stop with an error if Excel is still running; save your work and close Excel before retrying. Force termination is available only through the explicit `node scripts/build.js --clean --kill-excel` command, and should be used only after saving all workbooks. `Installer.bat` is a per-user installer: it checks that Excel is closed, does not terminate Excel, and does not request administrator privileges.
 
 ## How StatDock refreshes
 
