@@ -12,8 +12,8 @@
     <ComVisible>false</ComVisible>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="ExcelDna.AddIn" Version="1.7.0" />
-    <PackageReference Include="ExcelDna.Integration" Version="1.7.0" />
+    <PackageReference Include="ExcelDna.AddIn" Version="1.9.0" />
+    <PackageReference Include="ExcelDna.Integration" Version="1.9.0" />
     <PackageReference Include="Microsoft.Office.Interop.Excel" Version="15.0.4420.1017" />
     <PackageReference Include="MSOfficeCore.Interop" Version="15.0.2" />
   </ItemGroup>
