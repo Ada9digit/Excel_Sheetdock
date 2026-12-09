@@ -35,6 +35,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: SheetDock-Excel-AddIn
-          path: bin/Release/net48/**/**/*-packed.xll
+          path: bin/Release/net48/**/*.xll
           if-no-files-found: error
           retention-days: 14
