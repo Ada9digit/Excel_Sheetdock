@@ -1,0 +1,40 @@
+name: Build Excel add-in
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore and build Excel-DNA add-in
+        run: dotnet build SheetDock.csproj --configuration Release --verbosity minimal
+
+      - name: Verify packaged add-in
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Path "bin/Release/net48" -Filter "*-packed.xll" -Recurse -File
+          if (-not $files) {
+            Write-Error "Build completed, but no *-packed.xll file was produced."
+            exit 1
+          }
+          $files | ForEach-Object { Write-Host "Found: $($_.FullName)" }
+
+      - name: Upload Excel add-in
+        uses: actions/upload-artifact@v4
+        with:
+          name: SheetDock-Excel-AddIn
+          path: bin/Release/net48/**/**/*-packed.xll
+          if-no-files-found: error
+          retention-days: 14
