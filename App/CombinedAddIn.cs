@@ -255,7 +255,7 @@ namespace SheetDock
         // a copy opened without SheetDock does not inherit hidden sheet tabs.
         private readonly Dictionary<int, bool> _tabsBeforeSave = new Dictionary<int, bool>();
 
-        private void App_WorkbookBeforeSave(Excel.Workbook wb, ref bool saveAsUI, ref bool cancel)
+        private void App_WorkbookBeforeSave(Excel.Workbook wb, bool saveAsUI, ref bool cancel)
         {
             if (wb == null) return;
 
