@@ -1,12 +1,14 @@
 using System;
 using System.Drawing;
 using System.Runtime.InteropServices;
+using System.Text;
 
 namespace StatDock
 {
     internal static class Native
     {
         public const int GA_ROOT = 2;
+        public const int GA_ROOTOWNER = 3;
 
         [StructLayout(LayoutKind.Sequential)]
         private struct RECT { public int Left, Top, Right, Bottom; }
@@ -31,6 +33,9 @@ namespace StatDock
         [DllImport("user32.dll")] private static extern bool GetClientRect(IntPtr hWnd, out RECT rect);
         [DllImport("user32.dll")] private static extern bool ClientToScreen(IntPtr hWnd, ref POINT pt);
         [DllImport("user32.dll")] private static extern uint GetDpiForWindow(IntPtr hWnd);   // Win10 1607+
+        private delegate bool EnumChildProc(IntPtr hWnd, IntPtr lParam);
+        [DllImport("user32.dll")] private static extern bool EnumChildWindows(IntPtr parent, EnumChildProc cb, IntPtr lParam);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetClassName(IntPtr hWnd, StringBuilder sb, int max);
         [DllImport("dwmapi.dll")] private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int value, int size);
 
         /// <summary>True while the left / right mouse button is held down (e.g. while drag-selecting cells).</summary>
@@ -97,6 +102,54 @@ namespace StatDock
                 DwmSetWindowAttribute(hwnd, 34, ref none, sizeof(int));         // DWMWA_BORDER_COLOR
             }
             catch { }
+        }
+
+        /// <summary>
+        /// True while something covers the worksheet area, so the status-bar strip must not be drawn on top:
+        /// the File menu / Backstage view (File > Print with its print preview), or a dialog owned by Excel
+        /// (Page Setup, Print...). Only a positive match returns true; if anything fails the strip stays as before.
+        /// </summary>
+        public static bool IsWorkAreaCovered(IntPtr root, IntPtr self)
+        {
+            try
+            {
+                // A dialog owned by Excel is in front.
+                IntPtr fg = GetForegroundWindow();
+                if (fg != IntPtr.Zero && fg != root && fg != self && GetAncestor(fg, GA_ROOTOWNER) == root)
+                    return true;
+
+                // Backstage: a large visible NetUIHWND child spanning most of the window.
+                // (The ribbon is a short NetUIHWND and task panes are narrow, so neither matches.)
+                Rectangle client;
+                if (!GetClientScreenRect(root, out client)) return false;
+
+                bool covered = false;
+                var sb = new StringBuilder(64);
+                EnumChildProc cb = delegate (IntPtr h, IntPtr lp)
+                {
+                    if (!IsWindowVisible(h)) return true;
+                    sb.Length = 0;
+                    if (GetClassName(h, sb, sb.Capacity) == 0) return true;
+                    if (sb.ToString() != "NetUIHWND") return true;
+
+                    RECT rc;
+                    if (!GetWindowRect(h, out rc)) return true;
+                    int w = rc.Right - rc.Left, ht = rc.Bottom - rc.Top;
+                    if (w >= client.Width * 0.6 && ht >= client.Height * 0.6)
+                    {
+                        covered = true;
+                        return false;   // stop enumerating
+                    }
+                    return true;
+                };
+                EnumChildWindows(root, cb, IntPtr.Zero);
+                GC.KeepAlive(cb);
+                return covered;
+            }
+            catch
+            {
+                return false;
+            }
         }
     }
 }

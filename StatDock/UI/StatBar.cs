@@ -57,6 +57,8 @@ namespace StatDock
         private bool _shownOnce;
         private bool _wantShown;
         private bool _suspended;
+        private DateTime _nextCoverCheck = DateTime.MinValue;
+        private bool _covered;
         private Rectangle _lastRect = Rectangle.Empty;
 
         // A short message (drop result / error) replaces the chips for a few seconds.
@@ -164,7 +166,8 @@ namespace StatDock
                         !_suspended &&
                         Native.IsWindowVisible(_root) &&
                         !Native.IsIconic(_root) &&
-                        Native.GetClientScreenRect(_root, out client);
+                        Native.GetClientScreenRect(_root, out client) &&
+                        !WorkAreaCovered();
 
             if (!want)
             {
@@ -211,6 +214,18 @@ namespace StatDock
 
             SetShown(true);
             return true;
+        }
+
+        /// <summary>Backstage (File > Print preview) or an Excel dialog is open: stay hidden. Checked at most every 150 ms.</summary>
+        private bool WorkAreaCovered()
+        {
+            var now = DateTime.UtcNow;
+            if (now >= _nextCoverCheck)
+            {
+                _nextCoverCheck = now.AddMilliseconds(150);
+                _covered = Native.IsWorkAreaCovered(_root, IsHandleCreated ? Handle : IntPtr.Zero);
+            }
+            return _covered;
         }
 
         private void SetShown(bool want)
