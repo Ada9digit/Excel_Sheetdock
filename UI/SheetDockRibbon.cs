@@ -16,28 +16,43 @@ namespace SheetDock
   <ribbon>
     <tabs>
       <tab id=""SheetDockTab"" label=""SheetDock"">
-        <group id=""SheetDockGroup"" label=""View"">
+        <group id=""SheetDockNavGroup"" label=""Sheets"">
           <button id=""btnTogglePane""
-                  label=""Custom SheetDock""
+                  label=""SheetDock Pane""
                   size=""large""
                   imageMso=""ViewTwoWindows""
+                  keytip=""P""
                   onAction=""OnTogglePane""
-                  screentip=""Show / hide the custom SheetDock pane""
-                  supertip=""Custom sheet navigation pane.""/>
+                  screentip=""SheetDock pane (show / hide)""
+                  supertip=""Dockable list of every worksheet with chips for quick switching, folders, and sheet actions.""/>
           <button id=""btnToggleTabs""
-                  label=""Built-in Excel Tabs""
+                  label=""Excel Sheet Tabs""
                   size=""large""
                   imageMso=""TableStyleAddGallery""
+                  keytip=""T""
                   onAction=""OnToggleTabs""
-                  screentip=""Show / hide Excel's built-in sheet tabs""
-                  supertip=""Controls the visibility of Excel's built-in worksheet tabs.""/>
+                  screentip=""Excel's built-in sheet tabs (show / hide)""
+                  supertip=""Hide the native tab strip at the bottom when you navigate with the SheetDock pane, and bring it back any time.""/>
+        </group>
+        <group id=""SheetDockStatGroup"" label=""Statistics"">
           <button id=""btnToggleStats""
                   label=""Quick Stats""
                   size=""large""
                   imageMso=""AutoSum""
+                  keytip=""Q""
                   onAction=""OnToggleStats""
-                  screentip=""Show / hide Quick Stats""
-                  supertip=""Selection statistics in the status bar; drag a statistic onto a cell to turn it into a formula.""/>
+                  screentip=""Quick Stats (show / hide)""
+                  supertip=""Live selection statistics in the status bar. Drag any statistic onto a cell to turn it into a formula.""/>
+        </group>
+        <group id=""SheetDockHelpGroup"" label=""Help"">
+          <button id=""btnHelp""
+                  label=""Guide &amp; Updates""
+                  size=""large""
+                  imageMso=""Help""
+                  keytip=""H""
+                  onAction=""OnOpenHelp""
+                  screentip=""Guide and latest version""
+                  supertip=""Open the SheetDock project page: features, the one-line update command, and release notes.""/>
         </group>
       </tab>
     </tabs>
@@ -69,6 +84,24 @@ namespace SheetDock
             {
                 System.Windows.Forms.MessageBox.Show(
                     "Error toggle tabs:\n" + ex.GetType().Name + "\n" + ex.Message,
+                    "SheetDock");
+            }
+        }
+
+        public void OnOpenHelp(IRibbonControl control)
+        {
+            try
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                {
+                    FileName = "https://github.com/Ada9digit/Excel_Sheetdock#readme",
+                    UseShellExecute = true
+                });
+            }
+            catch (Exception ex)
+            {
+                System.Windows.Forms.MessageBox.Show(
+                    "Could not open the project page.\n" + ex.GetType().Name + "\n" + ex.Message,
                     "SheetDock");
             }
         }

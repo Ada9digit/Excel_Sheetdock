@@ -1,10 +1,31 @@
-# SheetDock + StatDock
+<h1 align="center">SheetDock + StatDock</h1>
+<p align="center"><b>Navigate big workbooks faster and see your numbers without leaving the sheet.</b><br>
+A free, lightweight add-in for desktop Microsoft Excel on Windows.</p>
 
-A Windows desktop **Microsoft Excel add-in** built with Excel-DNA and .NET Framework 4.8. It combines worksheet navigation (SheetDock) with live selection statistics in Excel's status bar (StatDock).
+<p align="center">
+  <a href="#quick-install--update-command-prompt"><img alt="Install in one command" src="https://img.shields.io/badge/install-one%20command-2f6fed"></a>
+  <img alt="Windows + Excel desktop" src="https://img.shields.io/badge/Windows-Excel%20desktop-217346">
+  <img alt="No admin rights" src="https://img.shields.io/badge/admin%20rights-not%20needed-8250df">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
+</p>
 
-- **SheetDock:** navigate worksheets from a dockable pane.
-- **StatDock:** inspect statistics for the current selection without opening a separate analysis window.
-- **Native paste workflow:** insert formulas through Excel's native Paste command to preserve Excel-managed undo behavior.
+![SheetDock pane and Quick Stats strip](docs/images/overview.png)
+<sub>Illustration: the SheetDock pane and the Quick Stats strip drawn over a [GridCraft](https://github.com/storytold/gridcraft) screenshot. The numbers are real statistics of the selected range (C5:F10). The real add-in runs inside desktop Excel.</sub>
+
+## Why you will like it
+
+| | |
+| --- | --- |
+| **Jump to any sheet in one click** | A dockable pane lists every worksheet. No more scrolling a crowded tab strip in workbooks with dozens of sheets. |
+| **Numbers at a glance** | Select cells and Average, Count, Sum, Min and Max appear in the status bar, live, with no extra window. |
+| **Drag a statistic into a cell** | Drop any statistic onto a cell and it becomes a formula. Undo works because it uses Excel's own Paste. |
+| **Stays out of your way** | Hides itself over File > Print and Excel dialogs, and waits while Excel is busy calculating. |
+| **One-line install and update** | One Command Prompt command removes the old version and installs the newest build. No admin rights, no Node.js, no .NET SDK. |
+| **Free and open source** | MIT license. Read the code, build it yourself, or send a pull request. |
+
+## Ribbon
+
+A **SheetDock** tab with three small groups: **Sheets** (SheetDock pane, Excel sheet tabs on/off), **Statistics** (Quick Stats), and **Help** (this page). Every button has a keyboard shortcut: press Alt, then the tab key, then P, T, Q or H.
 
 ## Quick install / update (Command Prompt)
 
