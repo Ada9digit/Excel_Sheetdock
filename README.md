@@ -9,8 +9,8 @@ A free, lightweight add-in for desktop Microsoft Excel on Windows.</p>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
 
-![SheetDock pane and Quick Stats strip](docs/images/overview.png)
-<sub>Illustration: the SheetDock pane and the Quick Stats strip drawn over a [GridCraft](https://github.com/storytold/gridcraft) screenshot. The numbers are real statistics of the selected range (C5:F10). The real add-in runs inside desktop Excel.</sub>
+![SheetDock in Excel: ribbon tab, sheet pane, live Quick Stats in the status bar, and a statistic being dropped into a cell as a formula](docs/images/screenshot.png)
+<sub>SheetDock running in desktop Excel (dark theme): the SheetDock ribbon tab, the sheet pane on the left, Quick Stats in the status bar, and a statistic dragged onto a cell (`=SUM(A1:D12)`).</sub>
 
 ## Why you will like it
 

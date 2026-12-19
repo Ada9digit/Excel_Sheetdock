@@ -20,7 +20,7 @@ namespace SheetDock
           <button id=""btnTogglePane""
                   label=""SheetDock Pane""
                   size=""large""
-                  imageMso=""ViewTwoWindows""
+                  getImage=""GetIcon""
                   keytip=""P""
                   onAction=""OnTogglePane""
                   screentip=""SheetDock pane (show / hide)""
@@ -28,7 +28,7 @@ namespace SheetDock
           <button id=""btnToggleTabs""
                   label=""Excel Sheet Tabs""
                   size=""large""
-                  imageMso=""TableStyleAddGallery""
+                  getImage=""GetIcon""
                   keytip=""T""
                   onAction=""OnToggleTabs""
                   screentip=""Excel's built-in sheet tabs (show / hide)""
@@ -46,7 +46,7 @@ namespace SheetDock
         </group>
         <group id=""SheetDockHelpGroup"" label=""Help"">
           <button id=""btnHelp""
-                  label=""Guide &amp; Updates""
+                  label=""Guide""
                   size=""large""
                   imageMso=""Help""
                   keytip=""H""
@@ -58,6 +58,36 @@ namespace SheetDock
     </tabs>
   </ribbon>
 </customUI>";
+        }
+
+        // Own icons (drawn in code): the built-in imageMso names used before did not render in this Excel.
+        public System.Drawing.Bitmap GetIcon(IRibbonControl control)
+        {
+            var bmp = new System.Drawing.Bitmap(32, 32, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+            using (var g = System.Drawing.Graphics.FromImage(bmp))
+            using (var pen = new System.Drawing.Pen(System.Drawing.Color.FromArgb(76, 154, 255), 2f))
+            using (var blue = new System.Drawing.SolidBrush(System.Drawing.Color.FromArgb(76, 154, 255)))
+            using (var white = new System.Drawing.SolidBrush(System.Drawing.Color.White))
+            {
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                g.Clear(System.Drawing.Color.Transparent);
+                if (control.Id == "btnTogglePane")
+                {
+                    // window with a docked list on the left
+                    g.DrawRectangle(pen, 3, 4, 25, 23);
+                    g.FillRectangle(blue, 3, 4, 10, 23);
+                    for (int y = 9; y <= 21; y += 6) g.FillRectangle(white, 5, y, 6, 2);
+                }
+                else
+                {
+                    // worksheet area with the tab strip at the bottom
+                    g.DrawRectangle(pen, 3, 4, 25, 16);
+                    g.FillRectangle(blue, 3, 23, 8, 5);
+                    g.DrawRectangle(pen, 13, 23, 7, 4);
+                    g.DrawRectangle(pen, 22, 23, 6, 4);
+                }
+            }
+            return bmp;
         }
 
         public void OnTogglePane(IRibbonControl control)
