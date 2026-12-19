@@ -25,7 +25,7 @@ A free, lightweight add-in for desktop Microsoft Excel on Windows.</p>
 
 ## Ribbon
 
-A **SheetDock** tab with three small groups: **Sheets** (SheetDock pane, Excel sheet tabs on/off), **Statistics** (Quick Stats), and **Help** (this page). Every button has a keyboard shortcut: press Alt, then the tab key, then P, T, Q or H.
+A **SheetDock** tab with three small groups: **Sheets** (SheetDock pane, Excel sheet tabs on/off), **Statistics** (Quick Stats), and **Help** (this page). Every button has a keyboard shortcut: press Alt, then Y (the SheetDock tab), then P, T, Q or H.
 
 ## Quick install / update (Command Prompt)
 

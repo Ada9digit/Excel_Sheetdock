@@ -15,7 +15,7 @@ namespace SheetDock
 <customUI xmlns=""http://schemas.microsoft.com/office/2009/07/customui"">
   <ribbon>
     <tabs>
-      <tab id=""SheetDockTab"" label=""SheetDock"">
+      <tab id=""SheetDockTab"" label=""SheetDock"" keytip=""Y"">
         <group id=""SheetDockNavGroup"" label=""Sheets"">
           <button id=""btnTogglePane""
                   label=""SheetDock Pane""
