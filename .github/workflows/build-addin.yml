@@ -10,6 +10,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: build-addin-${{ github.ref }}
+  cancel-in-progress: false   # runs queue one after another so the 'latest' release is never rebuilt twice at once
+
 jobs:
   build:
     runs-on: windows-latest
