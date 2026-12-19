@@ -6,6 +6,17 @@ A Windows desktop **Microsoft Excel add-in** built with Excel-DNA and .NET Frame
 - **StatDock:** inspect statistics for the current selection without opening a separate analysis window.
 - **Native paste workflow:** insert formulas through Excel's native Paste command to preserve Excel-managed undo behavior.
 
+## Quick install / update (Command Prompt)
+
+Run this in Command Prompt. It closes nothing by itself: Excel must already be closed. It removes the installed SheetDock/StatDock add-in and installs the newest build from `main`. Requires [Node.js](https://nodejs.org/) 16 or later; no administrator rights.
+
+```cmd
+curl.exe -L -o Update-SheetDock.cmd "https://raw.githubusercontent.com/Ada9digit/Excel_Sheetdock/main/Update-SheetDock.cmd"
+Update-SheetDock.cmd
+```
+
+Then open Excel and enable SheetDock in **File → Options → Add-ins → Manage: Excel Add-ins → Go**. Run the same two lines again for every later update. To only uninstall, close Excel and run `del "%APPDATA%\Microsoft\AddIns\SheetDock64-packed.xll"`.
+
 ## Get the add-in without installing npm
 
 A GitHub Actions workflow builds the add-in on a Windows runner and uploads the packaged `.xll` files as an artifact. A successful build has been produced by this workflow.
