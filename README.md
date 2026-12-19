@@ -8,11 +8,11 @@ A Windows desktop **Microsoft Excel add-in** built with Excel-DNA and .NET Frame
 
 ## Quick install / update (Command Prompt)
 
-Run this in Command Prompt. It closes nothing by itself: Excel must already be closed. It removes the installed SheetDock/StatDock add-in and installs the newest build from `main`. Requires [Node.js](https://nodejs.org/) 16 or later; no administrator rights.
+GitHub Actions builds the add-in on every push to `main` and publishes the result as the `latest` build. This script downloads that finished build (not the source), removes the old version, and installs the new one. Excel must be closed. No Node.js, .NET SDK or administrator rights are needed.
 
 ```cmd
-curl.exe -L -o Update-SheetDock.cmd "https://raw.githubusercontent.com/Ada9digit/Excel_Sheetdock/main/Update-SheetDock.cmd"
-Update-SheetDock.cmd
+curl.exe -L -o Install-SheetDock.cmd "https://raw.githubusercontent.com/Ada9digit/Excel_Sheetdock/main/Install-SheetDock.cmd"
+Install-SheetDock.cmd
 ```
 
 Then open Excel and enable SheetDock in **File → Options → Add-ins → Manage: Excel Add-ins → Go**. Run the same two lines again for every later update. To only uninstall, close Excel and run `del "%APPDATA%\Microsoft\AddIns\SheetDock64-packed.xll"`.

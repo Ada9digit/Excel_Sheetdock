@@ -13,6 +13,8 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+    permissions:
+      contents: write   # only used to refresh the rolling 'latest' release on push to main
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -46,3 +48,14 @@ jobs:
           path: bin/Release/net48/**/*-packed.xll
           if-no-files-found: error
           retention-days: 14
+      - name: Publish rolling latest build
+        if: github.event_name != 'pull_request'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $xll = Get-ChildItem -Path "bin/Release/net48" -Filter "SheetDock64-packed.xll" -Recurse -File | Select-Object -First 1
+          if (-not $xll) { throw "SheetDock64-packed.xll not found." }
+          gh release delete latest --yes --cleanup-tag 2>$null
+          gh release create latest $xll.FullName --title "Latest build" --notes "Automatic build of commit $env:GITHUB_SHA. Installed by Install-SheetDock.cmd." --target $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw "Could not publish the latest build." }
