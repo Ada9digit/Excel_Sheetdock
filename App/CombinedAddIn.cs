@@ -26,6 +26,8 @@ namespace SheetDock
             ev.WorkbookOpen += App_WorkbookOpen;
             ev.WorkbookActivate += App_WorkbookActivate;
             ev.WindowActivate += App_WindowActivate;
+            ev.WorkbookBeforeSave += App_WorkbookBeforeSave;
+            ev.WorkbookAfterSave += App_WorkbookAfterSave;
             ev.SheetActivate += App_SheetActivate;
             NavigatorPaneHost.HostResized += OnHostResized;
 
@@ -54,6 +56,8 @@ namespace SheetDock
                 ev.WorkbookOpen -= App_WorkbookOpen;
                 ev.WorkbookActivate -= App_WorkbookActivate;
                 ev.WindowActivate -= App_WindowActivate;
+                ev.WorkbookBeforeSave -= App_WorkbookBeforeSave;
+                ev.WorkbookAfterSave -= App_WorkbookAfterSave;
                 ev.SheetActivate -= App_SheetActivate;
                 NavigatorPaneHost.HostResized -= OnHostResized;
 
@@ -244,6 +248,59 @@ namespace SheetDock
         {
             var wn = Globals.Application?.ActiveWindow;
             HideSheetTabs(wn); EnsureCtpForWindow(wn); NavigatorPane.RequestRefreshAll();
+        }
+
+        // Excel persists DisplayWorkbookTabs with workbook window settings.
+        // Temporarily show the native tabs while Excel serializes the workbook so
+        // a copy opened without SheetDock does not inherit hidden sheet tabs.
+        private readonly Dictionary<int, bool> _tabsBeforeSave = new Dictionary<int, bool>();
+
+        private void App_WorkbookBeforeSave(Excel.Workbook wb, ref bool saveAsUI, ref bool cancel)
+        {
+            if (wb == null) return;
+
+            try
+            {
+                foreach (Excel.Window wn in wb.Windows)
+                {
+                    try
+                    {
+                        int hwnd = wn.Hwnd;
+                        bool wasVisible = wn.DisplayWorkbookTabs;
+                        _tabsBeforeSave[hwnd] = wasVisible;
+
+                        if (!wasVisible)
+                            wn.DisplayWorkbookTabs = true;
+                    }
+                    catch { }
+                }
+            }
+            catch { }
+        }
+
+        private void App_WorkbookAfterSave(Excel.Workbook wb, bool success)
+        {
+            if (wb == null) return;
+
+            try
+            {
+                foreach (Excel.Window wn in wb.Windows)
+                {
+                    try
+                    {
+                        int hwnd = wn.Hwnd;
+                        if (!_tabsBeforeSave.TryGetValue(hwnd, out bool wasVisible))
+                            continue;
+
+                        if (wn.DisplayWorkbookTabs != wasVisible)
+                            wn.DisplayWorkbookTabs = wasVisible;
+
+                        _tabsBeforeSave.Remove(hwnd);
+                    }
+                    catch { }
+                }
+            }
+            catch { }
         }
 
         private void App_SheetActivate(object sh) => NavigatorPane.SyncAllActive();
