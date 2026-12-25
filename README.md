@@ -40,6 +40,16 @@ To **uninstall**, close Excel and run `del "%APPDATA%\Microsoft\AddIns\SheetDock
 
 Works on Windows with desktop Microsoft Excel. It does not need administrator rights, and it does not send your data anywhere.
 
+## Check your version and update
+
+SheetDock does not show a version number yet. To see how recent your copy is, close Excel and run in Command Prompt:
+
+```cmd
+dir "%APPDATA%\Microsoft\AddIns\SheetDock64-packed.xll"
+```
+
+The date shown is when it was installed. Compare it with the date of the newest commit on the [commits page](https://github.com/Ada9digit/Excel_Sheetdock/commits/main). If a newer change exists, update by running the two install lines above again. Your Excel settings are not touched.
+
 ## How to use it
 
 - **SheetDock pane:** open the **SheetDock** tab and press **SheetDock Pane**. Click a sheet to jump to it. Press **Excel Sheet Tabs** to hide or show Excel's own tab strip.
