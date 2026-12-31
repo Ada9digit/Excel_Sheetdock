@@ -12,8 +12,14 @@ set "TMPXLL=%TEMP%\SheetDock64-packed-%RANDOM%.xll"
 
 echo.
 echo [1/4] Checking Excel...
+:checkexcel
 tasklist /FI "IMAGENAME eq EXCEL.EXE" /NH | find /I "EXCEL.EXE" >nul
 if not errorlevel 1 (
+    if /I "%~1"=="/wait" (
+        echo Waiting for Excel to close. Save your work, then close every Excel window...
+        timeout /t 3 /nobreak >nul
+        goto checkexcel
+    )
     echo Excel is running. Save your work, close every Excel window, then run this again.
     echo This script will not terminate Excel.
     pause
@@ -37,7 +43,8 @@ if exist "%DEST%" (
     pause
     exit /b 4
 )
-powershell -NoProfile -Command "foreach($v in '16.0','15.0','14.0'){$k='HKCU:\Software\Microsoft\Office\'+$v+'\Excel\Options'; if(Test-Path $k){$p=Get-ItemProperty $k; foreach($n in ($p.PSObject.Properties.Name | Where-Object {$_ -like 'OPEN*'})){ if([string]$p.$n -like '*SheetDock*'){Remove-ItemProperty -Path $k -Name $n; Write-Host ('  removed '+$n+' from Excel '+$v)}}}}"
+rem An update keeps the Excel registration, so the add-in stays enabled.
+if /I not "%~1"=="/wait" powershell -NoProfile -Command "foreach($v in '16.0','15.0','14.0'){$k='HKCU:\Software\Microsoft\Office\'+$v+'\Excel\Options'; if(Test-Path $k){$p=Get-ItemProperty $k; foreach($n in ($p.PSObject.Properties.Name | Where-Object {$_ -like 'OPEN*'})){ if([string]$p.$n -like '*SheetDock*'){Remove-ItemProperty -Path $k -Name $n; Write-Host ('  removed '+$n+' from Excel '+$v)}}}}"
 
 echo [4/4] Installing the new version...
 if not exist "%DESTDIR%" mkdir "%DESTDIR%" >nul 2>&1

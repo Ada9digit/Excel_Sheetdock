@@ -201,7 +201,7 @@ namespace SheetDock
         {
             try
             {
-                if (wn == null) return;
+                if (wn == null || !TabPrefs.Hide) return;  // hide only when the user chose to
                 if (!wn.DisplayWorkbookTabs) return;      // already hidden: no write at all
                 if (Globals.CopyModeActive())             // a write now would cancel the copy
                 {
@@ -211,6 +211,18 @@ namespace SheetDock
                 wn.DisplayWorkbookTabs = false;
             }
             catch { }
+        }
+
+        /// <summary>Ribbon toggle: remember the choice and apply it to every open window.</summary>
+        public static void ToggleSheetTabs()
+        {
+            var app = Globals.Application;
+            if (app?.ActiveWindow == null) return;
+
+            bool show = !app.ActiveWindow.DisplayWorkbookTabs;
+            TabPrefs.Hide = !show;
+            foreach (Excel.Window wn in app.Windows)
+                try { wn.DisplayWorkbookTabs = show; } catch { }
         }
 
         private static void ScheduleHideTabsRetry()

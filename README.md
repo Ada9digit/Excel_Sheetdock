@@ -41,7 +41,9 @@ Works on Windows with desktop Microsoft Excel. It does not need administrator ri
 
 ## Check your version and update
 
-SheetDock does not show a version number yet. To see how recent your copy is, close Excel and run in Command Prompt:
+Press **SheetDock → Update**. If a newer build exists it asks first, then waits until you close Excel and installs it.
+
+Older copies have no Update button: run the install line above once. To see how recent your copy is, close Excel and run in Command Prompt:
 
 ```cmd
 dir "%APPDATA%\Microsoft\AddIns\SheetDock64-packed.xll"
@@ -51,10 +53,10 @@ The date shown is when it was installed. Compare it with the date of the newest 
 
 ## How to use it
 
-- **SheetDock pane:** open the **SheetDock** tab and press **SheetDock Pane**. Click a sheet to jump to it. Press **Excel Sheet Tabs** to hide or show Excel's own tab strip.
+- **SheetDock pane:** open the **SheetDock** tab and press **SheetDock Pane**. Click a sheet to jump to it. Press **Excel Sheet Tabs** to hide or show Excel's own tab strip. Tabs are visible by default, your choice is remembered, and saved files keep their tabs visible.
 - **Quick Stats:** press **Quick Stats**, then select some cells. Average, Count, Sum, Min and Max show in the status bar.
 - **Make a formula from a statistic:** drag a statistic from the status bar onto a cell. The cell gets the matching formula, for example `=SUM(A1:D12)`.
-- **Keyboard:** press Alt, then Y, then P (pane), T (sheet tabs), Q (Quick Stats) or H (guide).
+- **Keyboard:** press Alt, then Y, then P (pane), T (sheet tabs), Q (Quick Stats) H (guide) or U (update).
 
 ## Troubleshooting
 

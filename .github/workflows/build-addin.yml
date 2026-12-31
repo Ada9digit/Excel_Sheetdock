@@ -34,7 +34,7 @@ jobs:
       - name: Restore
         run: dotnet restore SheetDock.csproj
       - name: Build
-        run: dotnet build SheetDock.csproj --configuration Release --no-restore --nologo
+        run: dotnet build SheetDock.csproj --configuration Release --no-restore --nologo -p:Version=1.0.${{ github.run_number }}
       - name: Verify packaged XLL
         shell: pwsh
         run: |
@@ -61,5 +61,5 @@ jobs:
           $xll = Get-ChildItem -Path "bin/Release/net48" -Filter "SheetDock64-packed.xll" -Recurse -File | Select-Object -First 1
           if (-not $xll) { throw "SheetDock64-packed.xll not found." }
           gh release delete latest --yes --cleanup-tag 2>$null
-          gh release create latest $xll.FullName --title "Latest build" --notes "Automatic build of commit $env:GITHUB_SHA. Installed by Install-SheetDock.cmd." --target $env:GITHUB_SHA
+          gh release create latest $xll.FullName --title "Build $env:GITHUB_RUN_NUMBER" --notes "Automatic build of commit $env:GITHUB_SHA. Installed by Install-SheetDock.cmd." --target $env:GITHUB_SHA
           if ($LASTEXITCODE -ne 0) { throw "Could not publish the latest build." }

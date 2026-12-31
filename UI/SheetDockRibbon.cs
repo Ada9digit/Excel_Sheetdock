@@ -32,7 +32,7 @@ namespace SheetDock
                   keytip=""T""
                   onAction=""OnToggleTabs""
                   screentip=""Excel's built-in sheet tabs (show / hide)""
-                  supertip=""Hide the native tab strip at the bottom when you navigate with the SheetDock pane, and bring it back any time.""/>
+                  supertip=""Hide or show the native tab strip at the bottom. Your choice is remembered; saved files always keep their sheet tabs visible.""/>
         </group>
         <group id=""SheetDockStatGroup"" label=""Statistics"">
           <button id=""btnToggleStats""
@@ -45,6 +45,14 @@ namespace SheetDock
                   supertip=""Live selection statistics in the status bar. Drag any statistic onto a cell to turn it into a formula.""/>
         </group>
         <group id=""SheetDockHelpGroup"" label=""Help"">
+          <button id=""btnUpdate""
+                  label=""Update""
+                  size=""large""
+                  getImage=""GetIcon""
+                  keytip=""U""
+                  onAction=""OnUpdate""
+                  screentip=""Check for a new version""
+                  supertip=""Checks GitHub for a newer build and installs it after you close Excel.""/>
           <button id=""btnHelp""
                   label=""Guide""
                   size=""large""
@@ -78,6 +86,13 @@ namespace SheetDock
                     g.FillRectangle(blue, 3, 4, 10, 23);
                     for (int y = 9; y <= 21; y += 6) g.FillRectangle(white, 5, y, 6, 2);
                 }
+                else if (control.Id == "btnUpdate")
+                {
+                    // download arrow above a tray
+                    g.FillRectangle(blue, 13, 4, 6, 12);
+                    g.FillPolygon(blue, new[] { new System.Drawing.Point(7, 15), new System.Drawing.Point(25, 15), new System.Drawing.Point(16, 23) });
+                    g.FillRectangle(blue, 5, 26, 22, 3);
+                }
                 else
                 {
                     // worksheet area with the tab strip at the bottom
@@ -105,10 +120,7 @@ namespace SheetDock
         {
             try
             {
-                var app = Globals.Application;
-                if (app?.ActiveWindow == null) return;
-
-                app.ActiveWindow.DisplayWorkbookTabs = !app.ActiveWindow.DisplayWorkbookTabs;
+                CombinedAddIn.ToggleSheetTabs();
             }
             catch (Exception ex)
             {
@@ -117,6 +129,8 @@ namespace SheetDock
                     "SheetDock");
             }
         }
+
+        public void OnUpdate(IRibbonControl control) => Updater.Run();
 
         public void OnOpenHelp(IRibbonControl control)
         {
