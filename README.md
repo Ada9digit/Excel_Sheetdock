@@ -3,7 +3,7 @@
 A free, lightweight add-in for desktop Microsoft Excel on Windows.</p>
 
 <p align="center">
-  <a href="#quick-install--update-command-prompt"><img alt="Install in one command" src="https://img.shields.io/badge/install-one%20command-2f6fed"></a>
+  <a href="#install-or-update-2-minutes"><img alt="Install in one command" src="https://img.shields.io/badge/install-one%20command-2f6fed"></a>
   <img alt="Windows + Excel desktop" src="https://img.shields.io/badge/Windows-Excel%20desktop-217346">
   <img alt="No admin rights" src="https://img.shields.io/badge/admin%20rights-not%20needed-8250df">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
@@ -29,13 +29,12 @@ A free, lightweight add-in for desktop Microsoft Excel on Windows.</p>
 2. Open **Command Prompt** and run:
 
 ```cmd
-curl.exe -L -o Install-SheetDock.cmd "https://raw.githubusercontent.com/Ada9digit/Excel_Sheetdock/main/Install-SheetDock.cmd"
-Install-SheetDock.cmd
+curl.exe -f -L -o "%TEMP%\Install-SheetDock.cmd" https://raw.githubusercontent.com/Ada9digit/Excel_Sheetdock/main/Install-SheetDock.cmd && "%TEMP%\Install-SheetDock.cmd"
 ```
 
 3. Open Excel. If the **SheetDock** tab is not there, go to **File → Options → Add-ins → Manage: Excel Add-ins → Go** and tick SheetDock.
 
-To **update**, run the same two lines again: it removes the old version and installs the newest one.
+To **update**, run the same line again: it removes the old version and installs the newest one.
 To **uninstall**, close Excel and run `del "%APPDATA%\Microsoft\AddIns\SheetDock64-packed.xll"`.
 
 Works on Windows with desktop Microsoft Excel. It does not need administrator rights, and it does not send your data anywhere.
@@ -48,7 +47,7 @@ SheetDock does not show a version number yet. To see how recent your copy is, cl
 dir "%APPDATA%\Microsoft\AddIns\SheetDock64-packed.xll"
 ```
 
-The date shown is when it was installed. Compare it with the date of the newest commit on the [commits page](https://github.com/Ada9digit/Excel_Sheetdock/commits/main). If a newer change exists, update by running the two install lines above again. Your Excel settings are not touched.
+The date shown is when it was installed. Compare it with the date of the newest commit on the [commits page](https://github.com/Ada9digit/Excel_Sheetdock/commits/main). If a newer change exists, update by running the install line above again. Your Excel settings are not touched.
 
 ## How to use it
 
@@ -62,7 +61,7 @@ The date shown is when it was installed. Compare it with the date of the newest 
 - **The SheetDock tab is missing:** enable it in **File → Options → Add-ins → Manage: Excel Add-ins → Go**.
 - **Excel says the file is blocked:** close Excel, right-click `%APPDATA%\Microsoft\AddIns\SheetDock64-packed.xll`, choose **Properties**, tick **Unblock**, then reopen Excel. The installer normally does this for you.
 - **The installer says Excel is running:** close every Excel window (check the Task Manager too) and run it again. It never closes Excel for you.
-- **Download failed:** check your internet connection and run the two lines again.
+- **Download failed:** check your internet connection and run the line again.
 - **Quick Stats hides while printing:** this is on purpose; it comes back when you return to the worksheet.
 
 Something else not working? [Open an issue](https://github.com/Ada9digit/Excel_Sheetdock/issues/new) and say which Excel version you use.
